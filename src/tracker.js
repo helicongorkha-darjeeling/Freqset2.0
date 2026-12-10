@@ -124,8 +124,9 @@ export function createTracker({ list, phone, play }) {
       </div>`;
   }
 
+  // The LED on the button lights while the sample day is playing.
   function playView() {
-    return html`${timer ? pauseIco : playIco}<span>${timer ? 'Pause' : 'Play a sample day'}</span>`;
+    return html`<span class=${'led' + (timer ? ' on' : '')} aria-hidden="true"></span>${timer ? pauseIco : playIco}<span>${timer ? 'Pause' : 'Play a sample day'}</span>`;
   }
 
   function draw() {

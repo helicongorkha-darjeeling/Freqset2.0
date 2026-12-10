@@ -82,6 +82,8 @@ function applyLang(l) {
   document.querySelectorAll('[data-i18n-scope]').forEach((el) => el.setAttribute('lang', l));
   document.documentElement.dataset.script = l === 'en' ? 'latin' : 'indic';
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  // Slide the clay thumb under the chosen language.
+  document.querySelectorAll('.langs').forEach((g) => g.style.setProperty('--li', String(LANG_CODES.indexOf(l))));
   document.querySelectorAll('[data-wa]').forEach((a) => {
     a.href = waLink(t.hello);
   });

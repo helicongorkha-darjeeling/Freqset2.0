@@ -23,8 +23,6 @@ const fromKey = (k) => {
   return new Date(a[0], a[1] - 1, a[2]);
 };
 
-const check = (fill, stroke) => html`<svg class="ico18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill=${fill}></circle><path d="M6 10.5l2.8 2.6L14 7.5" fill="none" stroke=${stroke} stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
-const plus = html`<svg class="ico18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>`;
 const minusIco = html`<svg class="ico16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>`;
 const plusIco = html`<svg class="ico16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>`;
 const chatIco = html`<svg class="ico22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8.5 10.5h7M8.5 13.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>`;
@@ -60,16 +58,24 @@ export function createBooker(root, initialLang = 'en') {
   function stepOccasion(T) {
     const deg = s.occ >= 0 ? DEG[s.occ] : 270;
     const tick = (i) => (s.occ === i ? ACCENT : TICK_OFF);
+    const lit = (i) => (s.occ === i ? 'lit' : '');
     return html`
       <h3 class="bk-q">${T.q1}</h3>
       <p class="bk-hint">${T.q1s}</p>
       <svg class="bk-dial" viewBox="20 28 280 236" role="img" aria-label=${T.title + ': ' + (s.occ >= 0 ? T.occ[s.occ] : T.q1)}>
         <g stroke="rgba(20, 33, 61, 0.2)" stroke-width="2" stroke-linecap="round"><line x1="53.48" y1="194.61" x2="45.87" y2="197.08"></line><line x1="48.61" y1="171.71" x2="40.66" y2="172.54"></line><line x1="48.61" y1="148.29" x2="40.66" y2="147.46"></line><line x1="63" y1="104" x2="56.08" y2="100"></line><line x1="76.77" y1="85.06" x2="70.83" y2="79.71"></line><line x1="94.17" y1="69.39" x2="89.46" y2="62.92"></line><line x1="136.71" y1="50.45" x2="135.05" y2="42.63"></line><line x1="160" y1="48" x2="160" y2="40"></line><line x1="183.29" y1="50.45" x2="184.95" y2="42.63"></line><line x1="225.83" y1="69.39" x2="230.54" y2="62.92"></line><line x1="243.23" y1="85.06" x2="249.17" y2="79.71"></line><line x1="257" y1="104" x2="263.92" y2="100"></line><line x1="271.38" y1="148.29" x2="279.34" y2="147.46"></line><line x1="271.38" y1="171.71" x2="279.34" y2="172.54"></line><line x1="266.52" y1="194.61" x2="274.13" y2="197.08"></line></g>
-        <g stroke-width="6" stroke-linecap="round"><line x1="66.47" y1="214" x2="52.61" y2="222" stroke=${tick(0)}></line><line x1="57.28" y1="126.63" x2="42.07" y2="121.68" stroke=${tick(1)}></line><line x1="116.08" y1="61.34" x2="109.57" y2="46.73" stroke=${tick(2)}></line><line x1="203.92" y1="61.34" x2="210.43" y2="46.73" stroke=${tick(3)}></line><line x1="262.72" y1="126.63" x2="277.93" y2="121.68" stroke=${tick(4)}></line><line x1="253.53" y1="214" x2="267.39" y2="222" stroke=${tick(5)}></line></g>
-        <circle cx="160" cy="160" r="92" fill="#14213D"></circle>
-        <circle cx="160" cy="160" r="78" fill="none" stroke="rgba(251, 248, 243, 0.12)" stroke-width="2"></circle>
-        <g transform="translate(160 160)"><g class="needle" style=${'transform: rotate(' + deg + 'deg)'}><line x1="0" y1="0" x2="70" y2="0" stroke=${ACCENT} stroke-width="12" stroke-linecap="round"></line></g></g>
-        <circle cx="160" cy="160" r="13" fill="#FBF8F3"></circle>
+        <g stroke-width="6" stroke-linecap="round"><line class=${lit(0)} x1="66.47" y1="214" x2="52.61" y2="222" stroke=${tick(0)}></line><line class=${lit(1)} x1="57.28" y1="126.63" x2="42.07" y2="121.68" stroke=${tick(1)}></line><line class=${lit(2)} x1="116.08" y1="61.34" x2="109.57" y2="46.73" stroke=${tick(2)}></line><line class=${lit(3)} x1="203.92" y1="61.34" x2="210.43" y2="46.73" stroke=${tick(3)}></line><line class=${lit(4)} x1="262.72" y1="126.63" x2="277.93" y2="121.68" stroke=${tick(4)}></line><line class=${lit(5)} x1="253.53" y1="214" x2="267.39" y2="222" stroke=${tick(5)}></line></g>
+        <defs>
+          <linearGradient id="bk-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C3F6A"></stop><stop offset="1" stop-color="#0F1A30"></stop></linearGradient>
+          <linearGradient id="bk-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(20, 33, 61, 0.22)"></stop><stop offset="1" stop-color="rgba(255, 255, 255, 0.95)"></stop></linearGradient>
+          <linearGradient id="bk-cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E3DBCE"></stop></linearGradient>
+        </defs>
+        <circle cx="160" cy="160" r="102" fill="#E6DFD3" stroke="url(#bk-rim)" stroke-width="3"></circle>
+        <circle class="face" cx="160" cy="160" r="92" fill="url(#bk-face)"></circle>
+        <circle cx="160" cy="160" r="90.5" fill="none" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1.5"></circle>
+        <circle cx="160" cy="160" r="78" fill="none" stroke="rgba(251, 248, 243, 0.1)" stroke-width="2"></circle>
+        <g transform="translate(160 160)"><g class="needle" style=${'transform: rotate(' + deg + 'deg)'}><line class=${s.occ >= 0 ? 'lit' : ''} x1="0" y1="0" x2="70" y2="0" stroke=${ACCENT} stroke-width="12" stroke-linecap="round"></line></g></g>
+        <circle class="cap" cx="160" cy="160" r="14" fill="url(#bk-cap)"></circle>
       </svg>
       <div class="bk-chips">
         ${T.occ.map((label, i) => html`<button type="button" class="chip" aria-pressed=${s.occ === i ? 'true' : 'false'} @click=${() => { set(Object.assign({ occ: i }, DEFAULTS[i])); advance(560); }}>${label}</button>`)}
@@ -117,7 +123,8 @@ export function createBooker(root, initialLang = 'en') {
     const opIncl = g === 3;
     const total = quote({ kit: g, hours: s.hours, lights: s.lights, operator: s.op, artist: s.artist });
     const url = waLink(message(T, g, rangeTxt));
-    const toggle = (label, on, flip) => html`<button type="button" class="chip toggle" aria-pressed=${on ? 'true' : 'false'} @click=${flip}>${on ? check(ACCENT, '#14213D') : plus}${label}</button>`;
+    // An ON/OFF switch: a clay thumb that slides across a recessed track, with an LED that lights when on.
+    const toggle = (label, on, flip) => html`<button type="button" class="sw" role="switch" aria-checked=${on ? 'true' : 'false'} @click=${flip}><span class="sw-track" aria-hidden="true"><span class="sw-thumb"><span class="led"></span></span></span><span class="sw-lbl">${label}</span></button>`;
     const stepper = (label, value, dec, inc, decDis, incDis, decAria, incAria) => html`
       <div class="stepper">
         <div class="k">${label}</div>
@@ -140,13 +147,14 @@ export function createBooker(root, initialLang = 'en') {
           ${stepper(T.hoursLbl, T.hrs(s.hours), () => set({ hours: Math.max(2, s.hours - 1) }), () => set({ hours: Math.min(10, s.hours + 1) }), s.hours <= 2, s.hours >= 10, T.fewer, T.more)}
         </div>
       </div>
-      <div class="bk-place" role="group" aria-label=${T.where}>
-        <button type="button" class="chip" aria-pressed=${!s.outdoor ? 'true' : 'false'} @click=${() => set({ outdoor: false })}>${T.indoors}</button>
-        <button type="button" class="chip" aria-pressed=${s.outdoor ? 'true' : 'false'} @click=${() => set({ outdoor: true })}>${T.outdoors}</button>
+      <div class="seg2" role="group" aria-label=${T.where}>
+        <span class=${'seg2-thumb' + (s.outdoor ? ' r' : '')} aria-hidden="true"></span>
+        <button type="button" aria-pressed=${!s.outdoor ? 'true' : 'false'} @click=${() => set({ outdoor: false })}>${T.indoors}</button>
+        <button type="button" aria-pressed=${s.outdoor ? 'true' : 'false'} @click=${() => set({ outdoor: true })}>${T.outdoors}</button>
       </div>
       <div class="bk-adds">
         ${toggle(T.lights, s.lights, () => set({ lights: !s.lights }))}
-        ${opIncl ? html`<span class="incl-chip">${check('#0B7F80', '#FFFFFF')}${T.opIncl}</span>` : toggle(T.operator, s.op, () => set({ op: !s.op }))}
+        ${opIncl ? html`<span class="incl-chip">${T.opIncl}</span>` : toggle(T.operator, s.op, () => set({ op: !s.op }))}
         <label class="artist">${T.artist}
           <select .value=${String(s.artist)} @change=${(e) => set({ artist: parseInt(e.target.value, 10) || 0 })}>
             ${T.artists.map((a, i) => html`<option value=${String(i)} ?selected=${s.artist === i}>${a}</option>`)}
