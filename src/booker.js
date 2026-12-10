@@ -67,10 +67,13 @@ export function createBooker(root, initialLang = 'en') {
         <g stroke-width="6" stroke-linecap="round"><line class=${lit(0)} x1="66.47" y1="214" x2="52.61" y2="222" stroke=${tick(0)}></line><line class=${lit(1)} x1="57.28" y1="126.63" x2="42.07" y2="121.68" stroke=${tick(1)}></line><line class=${lit(2)} x1="116.08" y1="61.34" x2="109.57" y2="46.73" stroke=${tick(2)}></line><line class=${lit(3)} x1="203.92" y1="61.34" x2="210.43" y2="46.73" stroke=${tick(3)}></line><line class=${lit(4)} x1="262.72" y1="126.63" x2="277.93" y2="121.68" stroke=${tick(4)}></line><line class=${lit(5)} x1="253.53" y1="214" x2="267.39" y2="222" stroke=${tick(5)}></line></g>
         <defs>
           <linearGradient id="bk-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C3F6A"></stop><stop offset="1" stop-color="#0F1A30"></stop></linearGradient>
-          <linearGradient id="bk-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(20, 33, 61, 0.22)"></stop><stop offset="1" stop-color="rgba(255, 255, 255, 0.95)"></stop></linearGradient>
-          <linearGradient id="bk-cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E3DBCE"></stop></linearGradient>
+          <linearGradient id="bk-house" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2D5DB"></stop><stop offset="1" stop-color="#F1F2F5"></stop></linearGradient>
+          <radialGradient id="bk-well" cx="0.5" cy="0.58" r="0.6"><stop offset="0.78" stop-color="#CFD2D9"></stop><stop offset="1" stop-color="#AEB2BB"></stop></radialGradient>
+          <linearGradient id="bk-cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4E6EC"></stop></linearGradient>
         </defs>
-        <circle cx="160" cy="160" r="102" fill="#E6DFD3" stroke="url(#bk-rim)" stroke-width="3"></circle>
+        <circle cx="160" cy="160" r="106" fill="url(#bk-house)"></circle>
+        <circle cx="160" cy="160" r="105.25" fill="none" stroke="rgba(15, 20, 30, 0.12)" stroke-width="1.5"></circle>
+        <circle cx="160" cy="160" r="100" fill="url(#bk-well)"></circle>
         <circle class="face" cx="160" cy="160" r="92" fill="url(#bk-face)"></circle>
         <circle cx="160" cy="160" r="90.5" fill="none" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1.5"></circle>
         <circle cx="160" cy="160" r="78" fill="none" stroke="rgba(251, 248, 243, 0.1)" stroke-width="2"></circle>
@@ -124,7 +127,7 @@ export function createBooker(root, initialLang = 'en') {
     const total = quote({ kit: g, hours: s.hours, lights: s.lights, operator: s.op, artist: s.artist });
     const url = waLink(message(T, g, rangeTxt));
     // An ON/OFF switch: a clay thumb that slides across a recessed track, with an LED that lights when on.
-    const toggle = (label, on, flip) => html`<button type="button" class="sw" role="switch" aria-checked=${on ? 'true' : 'false'} @click=${flip}><span class="sw-track" aria-hidden="true"><span class="sw-thumb"><span class="led"></span></span></span><span class="sw-lbl">${label}</span></button>`;
+    const toggle = (label, on, flip) => html`<button type="button" class="sw" role="switch" aria-checked=${on ? 'true' : 'false'} @click=${flip}><span class="sw-track" aria-hidden="true"><span class="sw-well"><span class="sw-thumb"><span class="led"></span></span></span></span><span class="sw-lbl">${label}</span></button>`;
     const stepper = (label, value, dec, inc, decDis, incDis, decAria, incAria) => html`
       <div class="stepper">
         <div class="k">${label}</div>
@@ -148,9 +151,11 @@ export function createBooker(root, initialLang = 'en') {
         </div>
       </div>
       <div class="seg2" role="group" aria-label=${T.where}>
-        <span class=${'seg2-thumb' + (s.outdoor ? ' r' : '')} aria-hidden="true"></span>
-        <button type="button" aria-pressed=${!s.outdoor ? 'true' : 'false'} @click=${() => set({ outdoor: false })}>${T.indoors}</button>
-        <button type="button" aria-pressed=${s.outdoor ? 'true' : 'false'} @click=${() => set({ outdoor: true })}>${T.outdoors}</button>
+        <div class="seg2-well">
+          <span class=${'seg2-thumb' + (s.outdoor ? ' r' : '')} aria-hidden="true"></span>
+          <button type="button" aria-pressed=${!s.outdoor ? 'true' : 'false'} @click=${() => set({ outdoor: false })}>${T.indoors}</button>
+          <button type="button" aria-pressed=${s.outdoor ? 'true' : 'false'} @click=${() => set({ outdoor: true })}>${T.outdoors}</button>
+        </div>
       </div>
       <div class="bk-adds">
         ${toggle(T.lights, s.lights, () => set({ lights: !s.lights }))}
