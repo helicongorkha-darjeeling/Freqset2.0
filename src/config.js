@@ -3,7 +3,7 @@
 export const CONFIG = {
   // Your WhatsApp business number: country code + number, digits only, e.g. '919800000000'.
   // While it is empty, the WhatsApp buttons still work: WhatsApp opens and the customer picks the chat.
-  whatsappNumber: '',
+  whatsappNumber: '918882621953',
 
   // Prices in rupees. Anything left as null shows as [PRICE] on the site.
   // A kit's price covers `includedHours`; each hour after that adds its `extraHour` price.
