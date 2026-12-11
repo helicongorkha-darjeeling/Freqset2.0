@@ -345,6 +345,9 @@ button { font: inherit; }
 .card { flex: 1 1 240px; padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: var(--white); }
 .card h3 { margin: 18px 0 0; font-size: 21px; font-weight: 600; line-height: 1.25; }
 .card p { margin: 8px 0 0; color: var(--muted); }
+/* A card with a price keeps the price on its bottom line, level with its neighbours. */
+.card:has(.from) { display: flex; flex-direction: column; }
+.card .from { margin-top: auto; padding-top: 14px; color: var(--navy); font-weight: 600; }
 
 .kits { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 44px; }
 .kit { display: flex; flex: 1 1 320px; flex-direction: column; padding: 14px; border-radius: 24px; background: var(--cream); }
@@ -357,6 +360,10 @@ button { font: inherit; }
 .kit-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; font-weight: 600; }
 .kit-foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: var(--navy); font-size: 15px; text-decoration: none; white-space: nowrap; }
 .kit-foot a:hover { color: var(--navy); }
+/* The DJ night under the artist cards: one line with its total, and a key that fills the booking card. */
+.combo { flex-wrap: wrap; margin-top: 20px; padding: 18px 18px 18px 26px; border-radius: 22px; border: 1px solid var(--line); background: var(--white); }
+.combo p { flex: 1 1 320px; margin: 0; color: var(--muted); font-weight: 400; }
+.combo strong { color: var(--navy); font-weight: 600; }
 .includes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; margin-top: 24px; padding: 22px 28px; border-radius: 22px; background: var(--navy); color: var(--cream); }
 .includes h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.3; }
 .includes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; }
@@ -474,6 +481,36 @@ button { font: inherit; }
 .foot a { color: var(--on-dark); text-decoration: none; }
 .foot a:hover { color: var(--cream); text-decoration: underline; }
 .foot-legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(251, 248, 243, 0.1); font-size: 14px; }
+
+/* WhatsApp dial: the console's round push button. A white clay knob sits in a deep well inside
+   a housing ring; its LED glows green during reply hours (see wa.js). */
+.hero-ctas, .contact-ctas { align-items: center; }
+.wa-link { display: inline-flex; align-items: center; gap: 14px; color: var(--cream); font-weight: 600; text-decoration: none; }
+.wa-link:hover { color: var(--cream); }
+.wa-text { font-size: 17px; }
+.wa-dial { display: flex; flex-shrink: 0; width: 72px; height: 72px; padding: 5px; border-radius: 50%; background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.04)); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6), 0 1.5px 1px rgba(255, 255, 255, 0.08); }
+.wa-well { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: #0B1426; box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.75), inset 0 -1px 2px rgba(255, 255, 255, 0.07); }
+.wa-knob { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(180deg, #FFFFFF 0%, #E4E6EC 100%); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 4px 8px rgba(0, 0, 0, 0.45), inset 0 2.5px 3px rgba(255, 255, 255, 0.95), inset 0 -4px 7px rgba(0, 0, 0, 0.3); transition: transform 0.22s var(--spring), box-shadow 0.22s ease; }
+.wa-ico { width: 22px; height: 22px; }
+.wa-led { width: 14px; height: 4px; border-radius: 999px; background: #9CA3AF; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4); transition: background 0.3s ease, box-shadow 0.3s ease; }
+.wa-dial.is-online .wa-led { background: #2BD46A; box-shadow: 0 0 10px 2px rgba(43, 212, 106, 0.65), 0 0 20px rgba(43, 212, 106, 0.45), inset 0 1px 1px #FFFFFF; }
+.wa-link:hover .wa-knob, .wa-float:hover .wa-knob { transform: translateY(-2px); }
+.wa-link:active .wa-knob, .wa-float:active .wa-knob { transform: translateY(3px) scale(0.96); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(0, 0, 0, 0.35); }
+.wa-link.sm { gap: 10px; }
+.wa-link.sm .wa-dial { width: 44px; height: 44px; padding: 3px; }
+.wa-link.sm .wa-knob { width: 30px; height: 30px; gap: 3px; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -3px 5px rgba(0, 0, 0, 0.3); }
+.wa-link.sm .wa-ico { width: 14px; height: 14px; }
+.wa-link.sm .wa-led { width: 9px; height: 3px; }
+.wa-link.sm .wa-text { font-size: 15px; font-weight: 500; }
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: block; border-radius: 50%; background: #14213D; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s; }
+.wa-float.is-hidden { opacity: 0; visibility: hidden; transform: translateY(16px); pointer-events: none; }
+.wa-float .wa-dial { width: 78px; height: 78px; padding: 6px; }
+.wa-float .wa-knob { width: 54px; height: 54px; }
+@media (max-width: 600px) {
+  .wa-float { right: 14px; bottom: 14px; }
+  .wa-float .wa-dial { width: 66px; height: 66px; padding: 5px; }
+  .wa-float .wa-knob { width: 46px; height: 46px; }
+}
 
 /* Policy pages: privacy, terms, cancellations and refunds */
 .legal-back { color: var(--cream); font-size: 15px; text-decoration: none; }

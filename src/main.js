@@ -16,10 +16,11 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LANG_CODES, PAGE } from './i18n.js';
 import { CONFIG, waLink, prettyNumber } from './config.js';
-import { rupees } from './price.js';
+import { priceList, priceText } from './price.js';
 import { createBooker } from './booker.js';
 import { createTracker } from './tracker.js';
 import { initStory } from './story.js';
+import { markOnline } from './wa.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -77,7 +78,7 @@ function applyLang(l) {
   const t = PAGE[l];
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const v = t[el.dataset.i18n];
-    if (v) el.textContent = v;
+    if (v) el.textContent = v.replace('{from}', priceText(priceList().from));
   });
   document.querySelectorAll('[data-i18n-scope]').forEach((el) => el.setAttribute('lang', l));
   document.documentElement.dataset.script = l === 'en' ? 'latin' : 'indic';
@@ -87,6 +88,7 @@ function applyLang(l) {
   document.querySelectorAll('[data-wa]').forEach((a) => {
     a.href = waLink(t.hello);
   });
+  document.querySelectorAll('.wa-float').forEach((a) => a.setAttribute('aria-label', t.wa));
   booker.setLang(l);
   tracker.setLang(l);
   try {
@@ -103,22 +105,23 @@ applyLang(lang);
 
 // WhatsApp number, once it is set in config.js.
 const number = prettyNumber();
+// "short" shows just the number (the dial says WhatsApp); the link still reads "WhatsApp" aloud.
 document.querySelectorAll('[data-wa-number]').forEach((el) => {
-  if (number) el.textContent = 'WhatsApp ' + number;
-});
-
-// Kit prices, once they are set in config.js.
-const P = CONFIG.prices;
-const kitPrice = { speech: P.kits[0], pa: P.kits[1], party: P.kits[2], big: P.kits[3], lights: P.lights, led: P.ledScreen };
-document.querySelectorAll('[data-kit-price]').forEach((el) => {
-  const v = kitPrice[el.dataset.kitPrice];
-  if (v != null) el.textContent = 'From ' + rupees(v);
+  if (!number) return;
+  if (el.dataset.waNumber === 'short') {
+    el.textContent = number;
+    const a = el.closest('a');
+    if (a) a.setAttribute('aria-label', 'WhatsApp ' + number);
+  } else {
+    el.textContent = 'WhatsApp ' + number;
+  }
 });
 
 // "Book this kit" links fill in the booking card on the way up.
 document.querySelectorAll('[data-preset]').forEach((a) => a.addEventListener('click', () => {
   const v = a.dataset.preset;
   if (v === 'lights') booker.preset({ lights: true });
+  else if (v === 'djnight') booker.preset({ g: 2, lights: true, artist: 1 });
   else if (v !== '') booker.preset({ g: Number(v) });
 }));
 
@@ -146,6 +149,22 @@ if (clips && CONFIG.showClips) {
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
+
+// WhatsApp buttons: the light glows during reply hours. The floating one steps aside while the
+// booking card or the scroll story is on screen, so it never covers them.
+markOnline();
+const waFloat = document.querySelector('.wa-float');
+if (waFloat && 'IntersectionObserver' in window) {
+  const onScreen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+    waFloat.classList.toggle('is-hidden', onScreen.size > 0);
+  });
+  ['.book-card', '#story'].forEach((sel) => {
+    const el = document.querySelector(sel);
+    if (el) io.observe(el);
+  });
+}
 
 initStory(document.querySelector('#story'), { ScrollTrigger, lenis, reduced });
 

@@ -11,7 +11,7 @@ export const PAGE = {
     h1: 'Your event, perfectly tuned.',
     sub: 'Sound, lights and artists for birthdays, anniversaries, office events and weddings. Book once, and a Freqset technician has everything set up and tested 30 minutes before you start.',
     wa: 'WhatsApp us',
-    b1: 'Confirmed within an hour', b2: 'Ready 30 minutes early', b3: 'One price, shown before you book',
+    b1: 'Confirmed within an hour', b2: 'Ready 30 minutes early', b3: 'Kits from {from}, price shown before you book',
     hello: 'Hi Freqset! I would like to plan an event.'
   },
   hi: {
@@ -21,7 +21,7 @@ export const PAGE = {
     h1: 'आपका इवेंट, एकदम सुर में।',
     sub: 'जन्मदिन, सालगिरह, ऑफ़िस इवेंट और शादी के लिए साउंड, लाइट और कलाकार। एक बार बुक करें, और Freqset का टेक्नीशियन शुरू होने से 30 मिनट पहले सब कुछ लगाकर जाँच लेता है।',
     wa: 'WhatsApp करें',
-    b1: 'एक घंटे में पक्की बुकिंग', b2: '30 मिनट पहले तैयार', b3: 'एक ही कीमत, बुकिंग से पहले',
+    b1: 'एक घंटे में पक्की बुकिंग', b2: '30 मिनट पहले तैयार', b3: 'किट {from} से शुरू, कीमत बुकिंग से पहले',
     hello: 'नमस्ते Freqset! मुझे एक इवेंट प्लान करना है।'
   },
   bn: {
@@ -31,7 +31,7 @@ export const PAGE = {
     h1: 'আপনার অনুষ্ঠান, নিখুঁত সুরে বাঁধা।',
     sub: 'জন্মদিন, বিবাহবার্ষিকী, অফিসের অনুষ্ঠান আর বিয়ের জন্য সাউন্ড, লাইট আর শিল্পী। একবার বুক করুন, অনুষ্ঠান শুরুর 30 মিনিট আগেই Freqset-এর টেকনিশিয়ান সব লাগিয়ে পরীক্ষা করে রাখবেন।',
     wa: 'WhatsApp করুন',
-    b1: 'এক ঘণ্টার মধ্যে কনফার্ম', b2: '30 মিনিট আগেই তৈরি', b3: 'একটাই দাম, বুক করার আগেই',
+    b1: 'এক ঘণ্টার মধ্যে কনফার্ম', b2: '30 মিনিট আগেই তৈরি', b3: 'কিট {from} থেকে শুরু, দাম বুক করার আগেই',
     hello: 'নমস্কার Freqset! আমি একটা অনুষ্ঠানের পরিকল্পনা করতে চাই।'
   },
   ne: {
@@ -41,7 +41,7 @@ export const PAGE = {
     h1: 'तपाईंको कार्यक्रम, एकदम सुरमा।',
     sub: 'जन्मदिन, विवाह वार्षिकोत्सव, अफिस कार्यक्रम र बिहेका लागि साउन्ड, लाइट र कलाकार। एक पटक बुक गर्नुहोस्, Freqset का टेक्निसियनले कार्यक्रम सुरु हुनुभन्दा 30 मिनेट अगावै सबै जडान गरेर जाँचिसक्नुहुन्छ।',
     wa: 'WhatsApp गर्नुहोस्',
-    b1: 'एक घण्टाभित्र पक्का', b2: '30 मिनेट अगावै तयार', b3: 'एउटै मूल्य, बुक गर्नुअघि नै',
+    b1: 'एक घण्टाभित्र पक्का', b2: '30 मिनेट अगावै तयार', b3: 'किट {from} देखि सुरु, मूल्य बुक गर्नुअघि नै',
     hello: 'नमस्ते Freqset! मलाई एउटा कार्यक्रमको योजना गर्नु छ।'
   }
 };
@@ -78,6 +78,7 @@ export const BOOK = {
     artists: ['None', 'DJ', 'Singer', 'Anchor', 'Photographer'],
     artistsW: ['', 'DJ', 'singer', 'anchor', 'photographer'],
     price: 'Your price',
+    priceW: 'Price shown:',
     forHours: (n) => 'For ' + n + ' hours, everything included',
     incl: 'Delivery, setup, sound check and pickup are in the price.',
     send: 'Send on WhatsApp',
@@ -121,6 +122,7 @@ export const BOOK = {
     artists: ['नहीं चाहिए', 'DJ', 'गायक', 'एंकर', 'फ़ोटोग्राफ़र'],
     artistsW: ['', 'DJ', 'गायक', 'एंकर', 'फ़ोटोग्राफ़र'],
     price: 'आपकी कीमत',
+    priceW: 'वेबसाइट पर दिखी कीमत:',
     forHours: (n) => n + ' घंटे के लिए, सब कुछ शामिल',
     incl: 'डिलीवरी, सेटअप, साउंड चेक और पिकअप कीमत में शामिल हैं।',
     send: 'WhatsApp पर भेजें',
@@ -164,6 +166,7 @@ export const BOOK = {
     artists: ['লাগবে না', 'DJ', 'গায়ক', 'অ্যাঙ্কর', 'ফটোগ্রাফার'],
     artistsW: ['', 'DJ', 'গায়ক', 'অ্যাঙ্কর', 'ফটোগ্রাফার'],
     price: 'আপনার দাম',
+    priceW: 'ওয়েবসাইটে দেখানো দাম:',
     forHours: (n) => n + ' ঘণ্টার জন্য, সব মিলিয়ে',
     incl: 'ডেলিভারি, সেটআপ, সাউন্ড চেক আর পিকআপ দামের মধ্যেই ধরা।',
     send: 'WhatsApp-এ পাঠান',
@@ -207,6 +210,7 @@ export const BOOK = {
     artists: ['चाहिँदैन', 'DJ', 'गायक', 'एङ्कर', 'फोटोग्राफर'],
     artistsW: ['', 'DJ', 'गायक', 'एङ्कर', 'फोटोग्राफर'],
     price: 'तपाईंको मूल्य',
+    priceW: 'वेबसाइटमा देखाइएको मूल्य:',
     forHours: (n) => n + ' घण्टाका लागि, सबै समावेश',
     incl: 'डेलिभरी, सेटअप, साउन्ड चेक र पिकअप मूल्यमै समावेश छन्।',
     send: 'WhatsApp मा पठाउनुहोस्',

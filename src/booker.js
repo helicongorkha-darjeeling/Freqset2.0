@@ -31,7 +31,7 @@ const person = (x, off) => svg`<g class=${off ? 'off' : ''}><circle cx=${x + 8} 
 export function createBooker(root, initialLang = 'en') {
   let L = initialLang;
   let timer = null;
-  const fresh = () => ({ step: 1, occ: -1, day: '', other: false, g: -1, start: 1080, hours: 4, outdoor: false, lights: false, op: false, artist: 0 });
+  const fresh = () => ({ step: 1, occ: -1, day: '', other: false, g: -1, start: 1080, hours: 4, outdoor: false, lights: false, op: false, artist: 0, keep: {} });
   let s = fresh();
 
   const set = (patch) => {
@@ -42,6 +42,14 @@ export function createBooker(root, initialLang = 'en') {
     clearTimeout(timer);
     timer = setTimeout(fn, ms);
   };
+  // Lights and operator the customer chose themselves (a toggle, or a "Book this" link) win over
+  // what an occasion suggests, so picking the occasion afterwards doesn't undo their choice.
+  const choose = (patch) => {
+    const keep = Object.assign({}, s.keep);
+    if ('lights' in patch) keep.lights = patch.lights;
+    if ('op' in patch) keep.op = patch.op;
+    return Object.assign({}, patch, { keep });
+  };
   const nextStep = () => (s.occ < 0 ? 1 : !s.day ? 2 : s.g < 0 ? 3 : 4);
   const advance = (ms) => later(() => set({ step: nextStep() }), ms);
 
@@ -51,8 +59,11 @@ export function createBooker(root, initialLang = 'en') {
     if (s.op && g !== 3) extras.push(T.operatorW);
     if (s.artist > 0) extras.push(T.artistsW[s.artist]);
     const stop = L === 'en' ? '.' : '।';
+    // The price the customer saw goes in the message, so both sides start from the same number.
+    const total = quote({ kit: g, hours: s.hours, lights: s.lights, operator: s.op, artist: s.artist });
     return T.greet + ' ' + T.occ[s.occ] + ', ' + fmtDate(fromKey(s.day), L) + ', ' + rangeTxt + ', ' + T.gmsg[g] + ', ' +
-      (s.outdoor ? T.outdoorsW : T.indoorsW) + stop + ' ' + T.kits[g] + (extras.length ? ' + ' + extras.join(' + ') : '') + stop;
+      (s.outdoor ? T.outdoorsW : T.indoorsW) + stop + ' ' + T.kits[g] + (extras.length ? ' + ' + extras.join(' + ') : '') + stop +
+      (total == null ? '' : ' ' + T.priceW + ' ' + rupees(total) + stop);
   }
 
   function stepOccasion(T) {
@@ -81,7 +92,7 @@ export function createBooker(root, initialLang = 'en') {
         <circle class="cap" cx="160" cy="160" r="14" fill="url(#bk-cap)"></circle>
       </svg>
       <div class="bk-chips">
-        ${T.occ.map((label, i) => html`<button type="button" class="chip" aria-pressed=${s.occ === i ? 'true' : 'false'} @click=${() => { set(Object.assign({ occ: i }, DEFAULTS[i])); advance(560); }}>${label}</button>`)}
+        ${T.occ.map((label, i) => html`<button type="button" class="chip" aria-pressed=${s.occ === i ? 'true' : 'false'} @click=${() => { set(Object.assign({ occ: i }, DEFAULTS[i], s.keep)); advance(560); }}>${label}</button>`)}
       </div>`;
   }
 
@@ -158,8 +169,8 @@ export function createBooker(root, initialLang = 'en') {
         </div>
       </div>
       <div class="bk-adds">
-        ${toggle(T.lights, s.lights, () => set({ lights: !s.lights }))}
-        ${opIncl ? html`<span class="incl-chip">${T.opIncl}</span>` : toggle(T.operator, s.op, () => set({ op: !s.op }))}
+        ${toggle(T.lights, s.lights, () => set(choose({ lights: !s.lights })))}
+        ${opIncl ? html`<span class="incl-chip">${T.opIncl}</span>` : toggle(T.operator, s.op, () => set(choose({ op: !s.op })))}
         <label class="artist">${T.artist}
           <select .value=${String(s.artist)} @change=${(e) => set({ artist: parseInt(e.target.value, 10) || 0 })}>
             ${T.artists.map((a, i) => html`<option value=${String(i)} ?selected=${s.artist === i}>${a}</option>`)}
@@ -232,7 +243,7 @@ export function createBooker(root, initialLang = 'en') {
     },
     // Used by the "Book this kit" links: preset the guest count or add-ons, then carry on from where the customer is.
     preset(patch) {
-      s = Object.assign({}, s, patch);
+      s = Object.assign({}, s, choose(patch));
       if (s.step !== 1) s.step = nextStep();
       draw();
     }

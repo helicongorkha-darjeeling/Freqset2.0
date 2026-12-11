@@ -50,12 +50,12 @@
 <p class="hero-sub" data-i18n="sub">Sound, lights and artists for birthdays, anniversaries, office events and weddings. Book once, and a Freqset technician has everything set up and tested 30 minutes before you start.</p>
 <div class="hero-ctas">
 <a class="btn btn-teal" href="#book" data-i18n="cta">Book in 3 taps</a>
-<a class="btn btn-ghost" href="https://wa.me/" target="_blank" rel="noopener" data-wa data-i18n="wa">WhatsApp us</a>
+<a class="wa-link" href="https://wa.me/" target="_blank" rel="noopener" data-wa><span class="wa-dial" aria-hidden="true"><span class="wa-well"><span class="wa-knob"><svg class="wa-ico" viewBox="0 0 24 24"><path d="M12 4.2c-4.5 0-8 3-8 6.8 0 2 1 3.8 2.6 5l-.9 3.6 4-1.9c.7.2 1.5.3 2.3.3 4.5 0 8-3 8-6.8S16.5 4.2 12 4.2z" fill="none" stroke="#0B7F80" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.6" cy="11" r="1.15" fill="#0B7F80"/><circle cx="12" cy="11" r="1.15" fill="#0B7F80"/><circle cx="15.4" cy="11" r="1.15" fill="#0B7F80"/></svg><span class="wa-led"></span></span></span></span><span class="wa-text" data-i18n="wa">WhatsApp us</span></a>
 </div>
 <ul class="ticks">
 <li><svg class="ico20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0FA3A3"/><path d="M6 10.5l2.8 2.6L14 7.5" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="b1">Confirmed within an hour</span></li>
 <li><svg class="ico20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0FA3A3"/><path d="M6 10.5l2.8 2.6L14 7.5" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="b2">Ready 30 minutes early</span></li>
-<li><svg class="ico20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0FA3A3"/><path d="M6 10.5l2.8 2.6L14 7.5" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="b3">One price, shown before you book</span></li>
+<li><svg class="ico20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0FA3A3"/><path d="M6 10.5l2.8 2.6L14 7.5" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="b3">Kits from {{price:from}}, price shown before you book</span></li>
 </ul>
 </div>
 <div class="book-card" id="book">
@@ -252,7 +252,7 @@
 <h3>Speech kit</h3>
 <p>A Bluetooth speaker and a wireless mic.</p>
 <div class="tags"><span>Up to about 40 guests</span><span>Pick up or drop-off</span></div>
-<div class="kit-foot"><span data-kit-price="speech">From [PRICE]</span><a href="#book" data-preset="0">Book this kit</a></div>
+<div class="kit-foot"><span>From {{price:speech}}</span><a href="#book" data-preset="0">Book this kit</a></div>
 </div>
 </article>
 <article class="kit">
@@ -261,7 +261,7 @@
 <h3>Basic PA</h3>
 <p>A small PA system with two mics, set up for you.</p>
 <div class="tags"><span>About 40 to 80 guests</span><span>Technician hands over</span></div>
-<div class="kit-foot"><span data-kit-price="pa">From [PRICE]</span><a href="#book" data-preset="1">Book this kit</a></div>
+<div class="kit-foot"><span>From {{price:pa}}</span><a href="#book" data-preset="1">Book this kit</a></div>
 </div>
 </article>
 <article class="kit">
@@ -270,7 +270,7 @@
 <h3>Party set (1 pair)</h3>
 <p>Two low boxes, two top boxes, a mixer, monitors and mics.</p>
 <div class="tags"><span>About 80 to 200 guests</span><span>Operator on request</span></div>
-<div class="kit-foot"><span data-kit-price="party">From [PRICE]</span><a href="#book" data-preset="2">Book this kit</a></div>
+<div class="kit-foot"><span>From {{price:party}}</span><a href="#book" data-preset="2">Book this kit</a></div>
 </div>
 </article>
 <article class="kit">
@@ -279,7 +279,7 @@
 <h3>Big party set (2 pair)</h3>
 <p>Four low boxes, four top boxes, two amps and a full mixer.</p>
 <div class="tags"><span>About 200 to 400 guests</span><span>Operator stays</span></div>
-<div class="kit-foot"><span data-kit-price="big">From [PRICE]</span><a href="#book" data-preset="3">Book this kit</a></div>
+<div class="kit-foot"><span>From {{price:big}}</span><a href="#book" data-preset="3">Book this kit</a></div>
 </div>
 </article>
 <article class="kit">
@@ -288,7 +288,7 @@
 <h3>Lights</h3>
 <p>Par lights, beam lights, a laser and fog, on stands.</p>
 <div class="tags"><span>Add to any sound set</span><span>Set up with the sound</span></div>
-<div class="kit-foot"><span data-kit-price="lights">From [PRICE]</span><a href="#book" data-preset="lights">Add to my booking</a></div>
+<div class="kit-foot"><span>From {{price:lights}}</span><a href="#book" data-preset="lights">Add to my booking</a></div>
 </div>
 </article>
 <article class="kit">
@@ -297,7 +297,7 @@
 <h3>LED screen</h3>
 <p>An 8×10 ft or 16×10 ft screen for photos, videos and slides.</p>
 <div class="tags"><span>Weddings and conferences</span><span>Operator stays</span></div>
-<div class="kit-foot"><span data-kit-price="led">From [PRICE]</span><a href="https://wa.me/" target="_blank" rel="noopener" data-wa>Ask on WhatsApp</a></div>
+<div class="kit-foot"><span>From {{price:led}}</span><a href="https://wa.me/" target="_blank" rel="noopener" data-wa>Ask on WhatsApp</a></div>
 </div>
 </article>
 </div>
@@ -359,10 +359,14 @@
 <h2 class="sec-title" id="artists-title">Add an artist</h2>
 <p class="sec-lead">A DJ, a singer, an anchor or a photographer, booked with your setup on the same request.</p>
 <div class="cards4">
-<div class="card"><svg class="ic44" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 25v-4a12 12 0 0 1 24 0v4"/><rect x="5.5" y="23" width="7" height="11" rx="3"/><rect x="27.5" y="23" width="7" height="11" rx="3"/></svg><h3>DJs</h3><p>They bring their own console or use one from our partners.</p></div>
-<div class="card"><svg class="ic44" viewBox="0 0 40 40" aria-hidden="true"><rect x="15" y="5" width="10" height="17" rx="5"/><path d="M10.5 18a9.5 9.5 0 0 0 19 0M20 27.5V34M14 34h12"/></svg><h3>Singers</h3><p>Live sets for anniversaries, weddings and family nights.</p></div>
-<div class="card"><svg class="ic44" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="7" width="22" height="27" rx="3"/><path class="a" d="M14 14h12M14 20h12M14 26h7"/></svg><h3>Anchors</h3><p>Keeping the speeches, games and cake cutting on time.</p></div>
-<div class="card"><svg class="ic44" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="13" width="30" height="20" rx="4"/><circle cx="20" cy="23" r="6"/><path d="M14 13l2.5-4h7l2.5 4"/><circle class="t" cx="30" cy="18" r="1.6"/></svg><h3>Photographers</h3><p>Photos and video of the night, sent to you afterwards.</p></div>
+<div class="card"><svg class="ic44" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 25v-4a12 12 0 0 1 24 0v4"/><rect x="5.5" y="23" width="7" height="11" rx="3"/><rect x="27.5" y="23" width="7" height="11" rx="3"/></svg><h3>DJs</h3><p>They bring their own console or use one from our partners.</p><p class="from">From {{price:dj}}</p></div>
+<div class="card"><svg class="ic44" viewBox="0 0 40 40" aria-hidden="true"><rect x="15" y="5" width="10" height="17" rx="5"/><path d="M10.5 18a9.5 9.5 0 0 0 19 0M20 27.5V34M14 34h12"/></svg><h3>Singers</h3><p>Live sets for anniversaries, weddings and family nights.</p><p class="from">From {{price:singer}}</p></div>
+<div class="card"><svg class="ic44" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="7" width="22" height="27" rx="3"/><path class="a" d="M14 14h12M14 20h12M14 26h7"/></svg><h3>Anchors</h3><p>Keeping the speeches, games and cake cutting on time.</p><p class="from">From {{price:anchor}}</p></div>
+<div class="card"><svg class="ic44" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="13" width="30" height="20" rx="4"/><circle cx="20" cy="23" r="6"/><path d="M14 13l2.5-4h7l2.5 4"/><circle class="t" cx="30" cy="18" r="1.6"/></svg><h3>Photographers</h3><p>Photos and video of the night, sent to you afterwards.</p><p class="from">From {{price:photographer}}</p></div>
+</div>
+<div class="combo kit-foot">
+<p><strong>DJ night for up to 200 guests:</strong> the party set, lights and a DJ for four hours, {{price:djnight}} all in.</p>
+<a href="#book" data-preset="djnight">Book this DJ night</a>
 </div>
 </div>
 </section>
@@ -423,7 +427,7 @@
 <p>Three taps, then one WhatsApp message. We reply within an hour, 9 am to 9 pm.</p>
 <div class="contact-ctas">
 <a class="btn btn-teal" href="#book">Book in 3 taps</a>
-<a class="btn btn-ghost" href="https://wa.me/" target="_blank" rel="noopener" data-wa data-wa-number>WhatsApp us</a>
+<a class="wa-link" href="https://wa.me/" target="_blank" rel="noopener" data-wa><span class="wa-dial" aria-hidden="true"><span class="wa-well"><span class="wa-knob"><svg class="wa-ico" viewBox="0 0 24 24"><path d="M12 4.2c-4.5 0-8 3-8 6.8 0 2 1 3.8 2.6 5l-.9 3.6 4-1.9c.7.2 1.5.3 2.3.3 4.5 0 8-3 8-6.8S16.5 4.2 12 4.2z" fill="none" stroke="#0B7F80" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.6" cy="11" r="1.15" fill="#0B7F80"/><circle cx="12" cy="11" r="1.15" fill="#0B7F80"/><circle cx="15.4" cy="11" r="1.15" fill="#0B7F80"/></svg><span class="wa-led"></span></span></span></span><span class="wa-text" data-wa-number>WhatsApp us</span></a>
 </div>
 <p class="contact-mail">Prefer email? Write to <a href="mailto:support@freqset.com">support@freqset.com</a></p>
 </div>
@@ -438,12 +442,13 @@
 <p>Set the frequency.</p>
 </div>
 <div><h3>Explore</h3><ul><li><a href="#how">How it works</a></li><li><a href="#kits">Kits</a></li><li><a href="#tracker">Live tracking</a></li><li><a href="#events">Events</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h3>Contact</h3><p><a href="https://wa.me/" target="_blank" rel="noopener" data-wa data-wa-number>WhatsApp us</a></p><p><a href="mailto:support@freqset.com">support@freqset.com</a></p><p>Matigara, Siliguri, West Bengal</p><p>Bookings 9 am to 9 pm, every day</p></div>
+<div><h3>Contact</h3><p><a class="wa-link sm" href="https://wa.me/" target="_blank" rel="noopener" data-wa><span class="wa-dial" aria-hidden="true"><span class="wa-well"><span class="wa-knob"><svg class="wa-ico" viewBox="0 0 24 24"><path d="M12 4.2c-4.5 0-8 3-8 6.8 0 2 1 3.8 2.6 5l-.9 3.6 4-1.9c.7.2 1.5.3 2.3.3 4.5 0 8-3 8-6.8S16.5 4.2 12 4.2z" fill="none" stroke="#0B7F80" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.6" cy="11" r="1.15" fill="#0B7F80"/><circle cx="12" cy="11" r="1.15" fill="#0B7F80"/><circle cx="15.4" cy="11" r="1.15" fill="#0B7F80"/></svg><span class="wa-led"></span></span></span></span><span class="wa-text" data-wa-number="short">WhatsApp us</span></a></p><p><a href="mailto:support@freqset.com">support@freqset.com</a></p><p>Matigara, Siliguri, West Bengal</p><p>Bookings 9 am to 9 pm, every day</p></div>
 <div><h3>Policies</h3><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of service</a></li><li><a href="refunds.html">Cancellations and refunds</a></li></ul></div>
 </div>
 <div class="wrap foot-legal">© <span data-year>2026</span> Freqset</div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/" target="_blank" rel="noopener" data-wa aria-label="Chat with Freqset on WhatsApp" title="WhatsApp us. We reply 9 am to 9 pm."><span class="wa-dial" aria-hidden="true"><span class="wa-well"><span class="wa-knob"><svg class="wa-ico" viewBox="0 0 24 24"><path d="M12 4.2c-4.5 0-8 3-8 6.8 0 2 1 3.8 2.6 5l-.9 3.6 4-1.9c.7.2 1.5.3 2.3.3 4.5 0 8-3 8-6.8S16.5 4.2 12 4.2z" fill="none" stroke="#0B7F80" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.6" cy="11" r="1.15" fill="#0B7F80"/><circle cx="12" cy="11" r="1.15" fill="#0B7F80"/><circle cx="15.4" cy="11" r="1.15" fill="#0B7F80"/></svg><span class="wa-led"></span></span></span></span></a>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
